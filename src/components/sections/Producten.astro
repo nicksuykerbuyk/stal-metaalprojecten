@@ -1,0 +1,70 @@
+---
+/** Intro links, drie fotokaarten rechts die openschuiven bij aanwijzen (op gsm gewoon onder elkaar met tekst). */
+import Foto from '../Foto.astro';
+
+interface Props {
+  label: string;
+  titel: string;
+  intro: string;
+  knop: { label: string; href: string };
+  kaarten: { titel: string; verticaal?: string; tekst: string; foto: string; alt: string }[];
+}
+
+const { label, titel, intro, knop, kaarten } = Astro.props;
+---
+
+<section class="section">
+  <div class="container producten">
+    <div class="producten__intro stack" style="--stack-space: var(--space-s)">
+      <p class="eyebrow">{label}</p>
+      <h2>{titel}</h2>
+      <p>{intro}</p>
+      <p><a class="btn btn--outline" href={knop.href}>{knop.label}</a></p>
+    </div>
+    <ul class="producten__kaarten">
+      {kaarten.map((k) => (
+        <li class="producten__kaart" tabindex="0">
+          <Foto name={k.foto} alt={k.alt} widths={[320, 480, 640]} sizes="(max-width: 860px) 100vw, 30vw" />
+          <span class="producten__verticaal" aria-hidden="true">{k.verticaal ?? k.titel}</span>
+          <div class="producten__tekst">
+            <h3>{k.titel}</h3>
+            <p>{k.tekst}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .producten { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-l); align-items: center; }
+  .producten__intro h2 { --color-heading: var(--color-text); font-size: var(--text-xxl); }
+  .producten__intro > p:not(.eyebrow) { font-size: var(--text-s); }
+  .producten__kaarten { display: flex; gap: 0; height: clamp(18rem, 30vw, 27rem); list-style: none; padding: 0; overflow: hidden; border-radius: var(--radius-s); }
+  .producten__kaart {
+    position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; color: #fff; cursor: default;
+    transition: flex-grow 0.45s ease;
+  }
+  .producten__kaart :global(picture), .producten__kaart :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .producten__kaart::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.42); transition: background 0.3s; }
+  .producten__verticaal {
+    position: absolute; z-index: 1; left: 1rem; bottom: 1rem;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: var(--font-heading); font-weight: var(--font-weight-heading); font-size: var(--text-xl); letter-spacing: var(--letter-spacing-heading);
+    transition: opacity 0.25s;
+  }
+  .producten__tekst { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: var(--space-m); opacity: 0; transform: translateY(1rem); transition: opacity 0.3s, transform 0.3s; }
+  .producten__tekst h3 { --color-heading: #fff; font-size: var(--text-l); }
+  .producten__tekst p { margin-top: var(--space-xs); font-size: var(--text-s); max-width: 30ch; }
+  .producten__kaart:hover, .producten__kaart:focus-within, .producten__kaart:focus { flex-grow: 2.4; outline-offset: -3px; }
+  .producten__kaart:hover .producten__verticaal, .producten__kaart:focus .producten__verticaal { opacity: 0; }
+  .producten__kaart:hover .producten__tekst, .producten__kaart:focus .producten__tekst { opacity: 1; transform: none; transition-delay: 0.15s; }
+  @media (prefers-reduced-motion: reduce) { .producten__kaart, .producten__tekst { transition: none; } }
+  @media (max-width: 860px) {
+    .producten { grid-template-columns: 1fr; }
+    .producten__kaarten { flex-direction: column; height: auto; gap: var(--space-xs); border-radius: 0; }
+    .producten__kaart { flex: none; aspect-ratio: 16 / 10; border-radius: var(--radius-s); }
+    .producten__verticaal { display: none; }
+    .producten__tekst { opacity: 1; transform: none; }
+  }
+</style>

@@ -9,9 +9,11 @@ interface Props {
   /** Onderwerp dat in de mail komt, handig als er meerdere formulieren zijn */
   subject?: string;
   showPhone?: boolean;
+  /** Optionele aankruisvakjes bovenaan (bv. waarover de bezoeker meer info wil), komen als "Interesse" in de mail */
+  interesse?: { label: string; opties: string[] };
 }
 
-const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.props;
+const { subject = 'Nieuwe aanvraag via de website', showPhone = true, interesse } = Astro.props;
 ---
 
 <form class="contact-form" method="post" action="/api/contact" novalidate>
@@ -22,6 +24,18 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
   <div class="contact-form__hp" aria-hidden="true">
     <label>Laat dit veld leeg <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
   </div>
+
+  {interesse && (
+    <fieldset class="contact-form__keuzes">
+      <legend>{interesse.label}</legend>
+      {interesse.opties.map((optie) => (
+        <label class="contact-form__check">
+          <input type="checkbox" name="interesse" value={optie} />
+          <span>{optie}</span>
+        </label>
+      ))}
+    </fieldset>
+  )}
 
   <div class="contact-form__row">
     <label>
@@ -119,6 +133,8 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
   }
   .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: transparent; }
   .contact-form__check { grid-template-columns: auto 1fr; align-items: start; font-weight: 400 !important; font-size: var(--text-s); }
+  .contact-form__keuzes { display: grid; gap: var(--space-xs); border: 0; padding: 0; }
+  .contact-form__keuzes legend { margin-bottom: var(--space-xs); font-weight: 500; }
   .contact-form__check input { margin-top: 0.3em; width: 1.1em; height: 1.1em; accent-color: var(--color-accent); }
   .contact-form button { justify-self: start; }
   .contact-form button:disabled { opacity: 0.6; cursor: wait; }

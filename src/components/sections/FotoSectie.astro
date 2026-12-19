@@ -1,0 +1,43 @@
+---
+/** Projectblok: titel en intro links, knop rechts, daaronder foto's in een raster die groot openen (vereist <Lightbox />). */
+import Foto from '../Foto.astro';
+
+interface Props {
+  titel: string;
+  intro: string;
+  knop: { label: string; href: string };
+  fotos: { name: string; alt: string }[];
+  alt?: boolean;
+}
+
+const { titel, intro, knop, fotos, alt = false } = Astro.props;
+---
+
+<section class:list={['section', { 'section--alt': alt }]}>
+  <div class="container">
+    <div class="foto-sectie__kop">
+      <div class="stack" style="--stack-space: var(--space-s)">
+        <h2>{titel}</h2>
+        <p>{intro}</p>
+      </div>
+      <a class="btn btn--outline" href={knop.href}>{knop.label}</a>
+    </div>
+    <ul class="foto-sectie__raster">
+      {fotos.map((f) => (
+        <li><Foto name={f.name} alt={f.alt} lightbox widths={[400, 640, 800]} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" /></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .foto-sectie__kop { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-m); }
+  .foto-sectie__kop h2 { --color-heading: var(--color-text); font-size: var(--text-xxl); max-width: 18ch; }
+  .foto-sectie__kop p { max-width: 50ch; font-size: var(--text-s); }
+  .foto-sectie__raster { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-s); margin-top: var(--space-m); list-style: none; padding: 0; }
+  .foto-sectie__raster li { aspect-ratio: 4 / 5; }
+  .foto-sectie__raster :global(a), .foto-sectie__raster :global(picture) { display: block; height: 100%; }
+  .foto-sectie__raster :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-s); }
+  @media (max-width: 1000px) { .foto-sectie__raster { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .foto-sectie__raster { grid-template-columns: 1fr; } }
+</style>

@@ -3,3 +3,12 @@
 # Voorbeelden:
 # /diensten/schilderwerken-binnen/ /schilderwerken/ 301
 # /contact-2/ /#contact 301
+
+/home/ / 301
+/cookiebeleid/ /privacy/ 301
+/cookiebeleid /privacy/ 301
+/privacy-policy/ /privacy/ 301
+/wp-content/uploads/Privacybeleid-Privacy-Policy.pdf /privacy/ 301
+/project/* /projecten/ 301
+/feed/ / 301
+/comments/feed/ / 301

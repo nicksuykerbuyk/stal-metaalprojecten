@@ -1,0 +1,44 @@
+---
+/** Foto tot aan de rand links, tekst op een zandkleurig vlak rechts. */
+import Foto from '../Foto.astro';
+
+interface Props {
+  label: string;
+  titel: string;
+  foto: string;
+  alt: string;
+  knop: { label: string; href: string };
+}
+
+const { label, titel, foto, alt, knop } = Astro.props;
+---
+
+<section class="foto-kaart">
+  <div class="foto-kaart__foto">
+    <Foto name={foto} alt={alt} widths={[480, 720, 960, 1280]} sizes="(max-width: 860px) 100vw, 58vw" />
+  </div>
+  <div class="foto-kaart__inhoud stack" style="--stack-space: var(--space-s)">
+    <p class="eyebrow eyebrow--plain">{label}</p>
+    <h2>{titel}</h2>
+    <div class="foto-kaart__tekst"><slot /></div>
+    <p class="foto-kaart__knop"><a class="btn btn--outline" href={knop.href}>{knop.label}</a></p>
+  </div>
+</section>
+
+<style>
+  .foto-kaart { display: grid; grid-template-columns: 58fr 42fr; background: var(--color-bg-alt); }
+  .foto-kaart__foto { aspect-ratio: 4 / 3; min-height: 100%; }
+  .foto-kaart__foto :global(picture) { height: 100%; }
+  .foto-kaart__foto :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 0 var(--radius-s) var(--radius-s) 0; }
+  .foto-kaart__inhoud { align-self: center; padding: var(--space-l) var(--gutter) var(--space-l) var(--space-l); max-width: 36rem; }
+  .foto-kaart h2 { font-size: var(--text-xl); }
+  .foto-kaart__tekst { font-size: var(--text-s); }
+  .foto-kaart__knop { padding-top: var(--space-xs); }
+  @media (max-width: 860px) {
+    .foto-kaart { grid-template-columns: 1fr; }
+    .foto-kaart__foto { min-height: 0; }
+    .foto-kaart__foto :global(img) { border-radius: 0; }
+    .foto-kaart__inhoud { padding: var(--space-l) var(--gutter); }
+  }
+  .foto-kaart__tekst :global(p + p) { margin-top: 1em; }
+</style>

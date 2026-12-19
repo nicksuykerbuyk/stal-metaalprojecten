@@ -35,18 +35,19 @@ export default defineConfig({
    *     options: { variants: [{ weight: '100 900', style: 'normal', src: ['./src/assets/fonts/merk.woff2'] }] } }
    */
   fonts: [
+    // Zelfde koplettertype als de vorige site (Karla, zwaar en met wat letterafstand),
+    // lokaal uit het npm-pakket @fontsource-variable/karla. Lopende tekst staat in het systeemlettertype, net als vroeger.
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
       provider: fontProviders.local(),
-      name: 'Inter',
-      cssVariable: '--font-brand-body',
-      fallbacks: ['system-ui', 'sans-serif'],
+      name: 'Karla',
+      cssVariable: '--font-brand-heading',
+      fallbacks: ['Arial', 'sans-serif'],
       options: {
         variants: [
           {
-            weight: '100 900',
+            weight: '200 800',
             style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
+            src: ['./node_modules/@fontsource-variable/karla/files/karla-latin-wght-normal.woff2'],
           },
         ],
       },

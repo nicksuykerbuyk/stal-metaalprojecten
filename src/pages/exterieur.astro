@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaginaHero from '../components/sections/PaginaHero.astro';
+import FotoGroep from '../components/sections/FotoGroep.astro';
+import FotoKaart from '../components/sections/FotoKaart.astro';
+import Portfolio from '../components/sections/Portfolio.astro';
+import Producten from '../components/sections/Producten.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { f, fotoVan } from '../lib/alt';
+
+const hero = f('Den-Dijk-Kalmthout-Stal-Metaalprojecten-3.jpg');
+const kaart = f('IMG_5671.jpg');
+---
+
+<BaseLayout
+  title="Stål Metaalprojecten - Exterieurprojecten Ijzeren draaipoort"
+  description="Bekijk onze expertise in exterieurprojecten. We helpen je verder met een stalen of ijzeren draaipoort, of je project op maat!"
+>
+  <PaginaHero
+    titel="Exterieurprojecten"
+    intro="Bij Stål – Metaalprojecten combineren we stijl en functionaliteit samen in uw buitenruimte. Of het nu gaat om een elegante poort, robuust hekwerk of een moderne orangerie, wij bieden duurzame en op maat gemaakte oplossingen die uw exterieur verrijken. Met oog voor detail en een sterke focus op kwaliteit, leveren wij mooie en duurzame buitenprojecten."
+    foto={hero.name}
+    alt={hero.alt}
+    knoppen={[
+      { label: 'Contacteer ons', href: '/contact/' },
+      { label: 'Projecten', href: '/projecten/' },
+    ]}
+  />
+
+  <FotoGroep
+    label="Over Stål"
+    titel="Waarom Stål voor uw exterieur?"
+    fotos={[f('Stal-Metaalprojecten-02-9.jpg'), f('PHOTO-2024-08-02-11-41-59.jpg'), f('IMG_5673.jpg')]}
+  >
+    <p>Vakkundig maatwerk – Unieke, duurzame ontwerpen – Snel en efficiënt</p>
+    <p>Wij geloven in de kracht van buitenruimtes om een woning compleet te maken. Onze op maat gemaakte duurzame metalen en aluminium oplossingen zijn ontworpen om zowel praktisch als esthetisch aantrekkelijk te zijn.</p>
+  </FotoGroep>
+
+  <FotoKaart label="Ons vakwerk" titel="Stalen deuren en ramen voor buiten" foto={kaart.name} alt={kaart.alt} knop={{ label: 'Offerte aanvragen', href: '/contact/' }}>
+    <p>Wij maken uw stalen deuren en ramen, ideaal voor poolhouses en andere buitengebouwen.</p>
+    <p>Benieuwd wat we nog zoal voor je kunnen betekenen? Lees rustig verder.</p>
+  </FotoKaart>
+
+  <Portfolio
+    knop={{ label: 'Bekijk projecten', href: '/projecten/' }}
+    fotos={[
+      f('PHOTO-2024-08-02-11-41-59.jpg'),
+      f('Bergstraat-Brasschaat-Stal-Metaalprojecten-3.jpg'),
+      f('IMG_5679.jpg'),
+      f('Stal-Metaalprojecten-02-8.jpg'),
+      f('IMG_5685.jpg'),
+      f('IMG_5673.jpg'),
+    ]}
+  />
+
+  <Producten
+    label="Wat doen we"
+    titel="Metalen vakmanschap buiten uw woning"
+    intro="Onze exterieurproducten, afgestemd op uw persoonlijke stijl."
+    knop={{ label: 'Contact opnemen', href: '/contact/' }}
+    kaarten={[
+      { titel: 'Poorten en hekwerk', tekst: 'Veiligheid en stijl voor uw oprit of tuin.', ...fotoVan('PHOTO-2024-08-02-11-41-59.jpg') },
+      { titel: 'Balustrades', tekst: 'Veilige en verfijnde oplossingen voor uw balkon of terras.', ...fotoVan('Stal-Metaalprojecten-02-9.jpg') },
+      { titel: 'Buitenkamers', verticaal: 'Orangerie en tuinkamers', tekst: 'Geniet van het buitenleven in comfort en stijl.', ...fotoVan('IMG_4324.jpg') },
+    ]}
+  />
+
+  <Lightbox />
+</BaseLayout>
+

@@ -1,0 +1,29 @@
+---
+/** Afsluitende offertekaart onderaan elke pagina, half over de footer (zoals op de vorige site). */
+---
+
+<section class="cta-kaart" aria-labelledby="cta-kaart-titel">
+  <div class="container">
+    <div class="cta-kaart__kaart">
+      <h2 id="cta-kaart-titel">Klaar om uw project tot leven te brengen met Stål Metaalprojecten?</h2>
+      <p>Neem contact met ons op voor een vrijblijvend adviesgesprek en ontdek wat wij voor u kunnen betekenen. Samen creëren we iets moois!</p>
+      <a class="btn btn--dark" href="/contact/">Offerte aanvragen</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-kaart {
+    padding-top: var(--space-section);
+    background: linear-gradient(to bottom, var(--color-bg) 0 60%, var(--color-bg-soft) 60% 100%);
+  }
+  .cta-kaart__kaart {
+    display: grid; justify-items: center; gap: var(--space-m);
+    margin-inline: clamp(0rem, 3vw, var(--space-l));
+    padding: var(--space-xl) var(--space-l);
+    background: var(--color-bg-alt);
+    text-align: center;
+  }
+  .cta-kaart h2 { --color-heading: var(--color-text); max-width: 34ch; font-size: var(--text-xl); }
+  .cta-kaart p { max-width: 70ch; }
+</style>

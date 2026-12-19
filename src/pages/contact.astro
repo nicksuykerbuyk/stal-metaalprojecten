@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaginaHero from '../components/sections/PaginaHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icoon from '../components/Icoon.astro';
+import { f } from '../lib/alt';
+
+const hero = f('PHOTO-2024-08-02-11-42-00.jpg');
+---
+
+<BaseLayout
+  title="Stål Metaalprojecten - Contact opnemen voor uw project"
+  description="Stuur ons een bericht voor een plaatsbezoek en een offerte op maat. We helpen je graag verder bij je stalen interieurproject."
+>
+  <PaginaHero titel="Contact" intro="Stuur ons een berichtje!" foto={hero.name} alt={hero.alt} />
+
+  <section class="section">
+    <div class="container contact">
+      <div class="contact__tekst stack" style="--stack-space: var(--space-m)">
+        <h2>Neem contact op</h2>
+        <p>Heb je vragen, wil je graag een afspraak inplannen of offerte opmaken? Neem dan snel contact met ons op!</p>
+        <p class="contact__badge"><span class="contact__score"><Icoon naam="ster" /> 4.9</span> op Google</p>
+      </div>
+      <ContactForm
+        subject="Contactformulier ingevuld"
+        showPhone={false}
+        interesse={{ label: 'Meer info over', opties: ['Interieur', 'Exterieur'] }}
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .contact h2 { --color-heading: var(--color-text); font-size: var(--text-xxl); }
+  .contact__badge { display: inline-flex; align-items: center; gap: 0.6em; font-size: var(--text-s); }
+  .contact__score { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.2em 0.5em; background: var(--color-bg-alt); border-radius: var(--radius-s); font-weight: 600; }
+  @media (max-width: 860px) {
+    .contact { grid-template-columns: 1fr; gap: var(--space-l); }
+  }
+</style>

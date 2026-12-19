@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaginaHero from '../components/sections/PaginaHero.astro';
+import FotoGroep from '../components/sections/FotoGroep.astro';
+import FotoKaart from '../components/sections/FotoKaart.astro';
+import Portfolio from '../components/sections/Portfolio.astro';
+import Producten from '../components/sections/Producten.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { f, fotoVan } from '../lib/alt';
+
+const hero = f('PHOTO-2024-08-02-11-42-00.jpg');
+const kaart = f('Stal-Metaalprojecten-Vinkenlaan-Schoten-2.jpg');
+---
+
+<BaseLayout
+  title="Stål Metaalprojecten - Stalen deuren & trapleuningen"
+  description="Maak kennis met onze smeedijzeren en stalen deuren & trapleuningen. Neem contact op voor uw interieurproject op maat!"
+>
+  <PaginaHero
+    titel="Interieurprojecten"
+    intro="Bij Stål – Metaalprojecten brengen we metaal tot leven in uw interieur. Van elegante stalen deuren tot op maat gemaakte trappen en badkamermeubels, wij leveren stuk voor stuk unieke items die uw woning net dat tikkeltje extra maken. Ieder item is het resultaat van vakmanschap en aandacht voor detail, perfect afgestemd op uw stijl en wensen."
+    foto={hero.name}
+    alt={hero.alt}
+    knoppen={[
+      { label: 'Contacteer ons', href: '/contact/' },
+      { label: 'Projecten', href: '/projecten/' },
+    ]}
+  />
+
+  <FotoGroep
+    label="Over Stål"
+    titel="Smeedijzeren of stalen deuren en trapleuningen voor uw interieurproject"
+    fotos={[f('Stal-Metaalprojecten-02-5.jpg'), f('08bbdcab-516e-454e-a35b-29b431bb9fb5.jpg'), f('93adb03a-bcd3-4e32-82ad-66636cb1c1b7.jpg')]}
+  >
+    <p>Uw interieur is een verlengstuk van wie u bent. Daarom werken we nauw met u samen om ervoor te zorgen dat elk item niet alleen functioneel is, maar ook naadloos past bij uw smaak en de sfeer van uw huis. Met onze passie voor kwaliteit en esthetiek zorgen wij voor een eindresultaat waar u blij mee bent.</p>
+  </FotoGroep>
+
+  <FotoKaart label="Over ons" titel="Waarom Stål voor uw interieurproject?" foto={kaart.name} alt={kaart.alt} knop={{ label: 'Offerte aanvragen', href: '/contact/' }}>
+    <p>Vakkundig maatwerk – Unieke ontwerpen – Snel en efficiënt</p>
+    <p>Ieder project wordt met de hand vervaardigd volgens uw specificaties. Maak van uw huis een thuis met onze op maat gemaakte oplossingen. Een snelle service wordt bij ons gegarandeerd.</p>
+  </FotoKaart>
+
+  <Portfolio
+    knop={{ label: 'Contact', href: '/contact/' }}
+    fotos={[
+      f('Het-Geleeg-Gooreind-Stal-Metaalprojecten.jpg'),
+      f('Stal-Metaalprojecten-Vinkenlaan-Schoten-4.jpg'),
+      f('75fe588e-a946-44fd-959c-4a5b1d1639e4.jpg'),
+      f('93adb03a-bcd3-4e32-82ad-66636cb1c1b7.jpg'),
+      f('BoetikBloss-Sint-Job-Staal-Metaalprojecten-2.jpg'),
+      f('e31ba512-76ff-47d3-b56c-3393bd85c53d.jpg'),
+    ]}
+  />
+
+  <Producten
+    label="Onze producten"
+    titel="Metalen vakmanschap in uw woning"
+    intro="Onze interieurproducten, afgestemd op uw persoonlijke stijl."
+    knop={{ label: 'Contact', href: '/contact/' }}
+    kaarten={[
+      { titel: 'Stalen deuren', tekst: 'Strakke lijnen en duurzame materialen voor een moderne uitstraling.', ...fotoVan('75fe588e-a946-44fd-959c-4a5b1d1639e4.jpg') },
+      { titel: 'Badkamers', tekst: 'Creëer een open en luchtige sfeer in uw badkamer met ons metalen maatwerk.', ...fotoVan('93adb03a-bcd3-4e32-82ad-66636cb1c1b7.jpg') },
+      { titel: 'Trappen', tekst: 'Van minimalistisch tot industrieel, altijd op maat gemaakt.', ...fotoVan('Stal-Metaalprojecten-02-2.jpg') },
+    ]}
+  />
+
+  <Lightbox />
+</BaseLayout>
+

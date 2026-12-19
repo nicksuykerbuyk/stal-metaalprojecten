@@ -1,0 +1,41 @@
+---
+/** Kop van een binnenpagina: foto over de volle breedte met donkere waas, titel, intro en knoppen. */
+import Foto from '../Foto.astro';
+
+interface Props {
+  titel: string;
+  intro: string;
+  foto: string;
+  alt: string;
+  knoppen?: { label: string; href: string }[];
+}
+
+const { titel, intro, foto, alt, knoppen = [] } = Astro.props;
+---
+
+<section class="pagina-hero">
+  <Foto name={foto} alt={alt} class="pagina-hero__foto" loading="eager" widths={[640, 960, 1440, 1920]} sizes="100vw" />
+  <div class="container pagina-hero__inhoud">
+    <h1>{titel}</h1>
+    <p>{intro}</p>
+    {knoppen.length > 0 && (
+      <div class="pagina-hero__knoppen">
+        {knoppen.map((k, i) => (
+          <a class:list={['btn', i === 0 ? 'btn--light' : 'btn--ghost-light']} href={k.href}>{k.label}</a>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .pagina-hero { position: relative; display: grid; align-items: center; min-height: clamp(20rem, 38vw, 34rem); color: #fff; overflow: hidden; }
+  .pagina-hero :global(.pagina-hero__foto),
+  .pagina-hero :global(.pagina-hero__foto img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pagina-hero::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.38); }
+  .pagina-hero__inhoud { position: relative; z-index: 1; padding-block: var(--space-xl); }
+  .pagina-hero h1 { --color-heading: #fff; font-size: var(--text-hero); max-width: 20ch; }
+  .pagina-hero p { margin-top: var(--space-s); max-width: 62ch; }
+  .pagina-hero__knoppen { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-m); }
+  .pagina-hero__knoppen .btn { min-width: 9rem; font-size: var(--text-m); }
+</style>

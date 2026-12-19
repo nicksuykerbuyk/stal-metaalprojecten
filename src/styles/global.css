@@ -32,9 +32,12 @@ h1, h2, h3, h4 {
   font-family: var(--font-heading);
   font-weight: var(--font-weight-heading);
   line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading, normal);
+  color: var(--color-heading, inherit);
   text-wrap: balance;
 }
 h1 { font-size: var(--text-xxl); }
+@media (max-width: 480px) { h1, h2 { letter-spacing: 0.03em; } }
 h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-l); }
 p { text-wrap: pretty; }
@@ -55,22 +58,29 @@ a:hover { color: var(--color-accent); }
 .section--primary { background: var(--color-primary); color: var(--color-primary-contrast); }
 .section--primary a { color: inherit; }
 .stack > * + * { margin-top: var(--stack-space, var(--space-m)); }
-.eyebrow { font-size: var(--text-s); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
+.eyebrow { display: inline-block; padding: 0.3em 0.6em; font-size: var(--text-s); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-primary); background: var(--color-bg-alt); border-radius: var(--radius-s); }
+.eyebrow--plain { padding: 0; background: none; color: var(--color-text); }
 
 /* Knoppen */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
-  padding: 0.8em 1.5em;
-  border: 2px solid transparent;
+  padding: 0.7em 1.2em;
+  border: 1px solid transparent;
   border-radius: var(--radius-button);
-  font-weight: 600; line-height: 1.2; text-decoration: none;
+  font-size: var(--text-s); font-weight: 400; line-height: 1.2; text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn--primary { background: var(--color-accent); color: var(--color-accent-contrast); }
 .btn--primary:hover { background: color-mix(in srgb, var(--color-accent) 85%, black); color: var(--color-accent-contrast); }
-.btn--outline { border-color: currentColor; color: inherit; background: transparent; }
+.btn--outline { border-color: var(--color-primary); color: var(--color-primary); background: transparent; }
 .btn--outline:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }
+.btn--dark { background: var(--color-dark); color: var(--color-dark-contrast); }
+.btn--dark:hover { background: var(--color-primary); color: var(--color-primary-contrast); }
+.btn--light { background: #fff; color: var(--color-text); }
+.btn--light:hover { background: var(--color-bg-alt); color: var(--color-text); }
+.btn--ghost-light { border-color: #fff; color: #fff; background: transparent; }
+.btn--ghost-light:hover { background: #fff; color: var(--color-text); }
 
 /* Toegankelijkheid */
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }

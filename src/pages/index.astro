@@ -1,20 +1,142 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import Foto from '../components/Foto.astro';
+import FotoKaart from '../components/sections/FotoKaart.astro';
+import { site } from '../site.config';
+import { f } from '../lib/alt';
+
+// noindex op deze pagina blijft staan tot de site live gaat.
+const hero = f('IMG_5671.jpg');
+const intro = f('PHOTO-2024-08-02-11-41-59.jpg');
+const over = f('e31ba512-76ff-47d3-b56c-3393bd85c53d.jpg');
+const ext = f('IMG_5685.jpg');
+const int = f('PHOTO-2024-08-02-11-42-00-1.jpg');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  url: site.url,
+  email: site.contact.email,
+  telephone: site.contact.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.contact.address.street,
+    postalCode: site.contact.address.postalCode,
+    addressLocality: site.contact.address.city,
+    addressCountry: site.contact.address.country,
+  },
+};
 ---
 
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+<BaseLayout title="Stål Metaalprojecten - Stalen deuren en trapleuningen" schema={schema} noindex>
+  <section class="hero">
+    <Foto name={hero.name} alt={hero.alt} class="hero__foto" loading="eager" widths={[640, 960, 1280, 1600]} sizes="100vw" />
+    <div class="container hero__inhoud">
+      <h1>Stål Metaalprojecten.<br /> Elegantie in een uniek, tijdloos jasje.</h1>
+      <p>Stijlvolle metaalprojecten voor binnen en buiten, helemaal op jouw maat.</p>
+      <a class="btn btn--ghost-light" href="/projecten/">Projecten</a>
     </div>
   </section>
 
-  <ContactBlock />
+  <section class="section">
+    <div class="container intro">
+      <div class="intro__tekst stack" style="--stack-space: var(--space-m)">
+        <h2>Meester in stalen deuren en trapleuningen</h2>
+        <p class="intro__lede">Bij Stål – Metaalprojecten draait alles om vakmanschap, kwaliteit en maatwerk. Met meer dan 10 jaar ervaring creëren wij unieke metaal- en aluminiumoplossingen die uw dromen waarmaken. Of u nu uw interieur wilt vernieuwen of een elegant exterieurproject heeft, wij bieden prachtige, functionele en op maat gemaakte producten met een persoonlijke touch en snelle service.</p>
+        <p><a class="btn btn--outline" href="/projecten/">Bekijk projecten</a></p>
+      </div>
+      <div class="intro__foto">
+        <Foto name={intro.name} alt={intro.alt} widths={[400, 640, 840]} sizes="(max-width: 860px) 100vw, 45vw" />
+      </div>
+    </div>
+    <ul class="container troeven">
+      <li>
+        <h3>Vakmanschap</h3>
+        <p>Meer dan 10 jaar vakmanschap voor uw unieke project.</p>
+      </li>
+      <li>
+        <h3>Maatwerk</h3>
+        <p>Maatwerk dat uw ideeën tot leven brengt.</p>
+      </li>
+      <li>
+        <h3>Kwaliteit</h3>
+        <p>Topkwaliteit en snelle service, zonder concessies.</p>
+      </li>
+    </ul>
+  </section>
+
+  <FotoKaart
+    label="Over ons"
+    titel="Elk interieurproject een uniek verhaal, met kwaliteit en snelheid op maat"
+    foto={over.name}
+    alt={over.alt}
+    knop={{ label: 'Contact opnemen', href: '/contact/' }}
+  >
+    <p>Wij geloven dat elk project een verhaal vertelt. Daarom nemen wij de tijd om te luisteren naar uw wensen en ideeën. Stijlvolle stalen deuren, robuuste trappen of verfijnde tuinstructuren, wij leveren maatwerk dat past bij uw stijl en budget. Kwaliteit staat voorop, en met onze efficiënte aanpak garanderen we snelle levertijden zonder in te boeten op afwerking.</p>
+  </FotoKaart>
+
+  <section class="section">
+    <div class="container stack" style="--stack-space: var(--space-xl)">
+      <article class="uniform">
+        <div class="uniform__tekst stack" style="--stack-space: var(--space-s)">
+          <p class="eyebrow">Maatwerk buiten</p>
+          <h2>Exterieur bij Stål Metaalprojecten</h2>
+          <p>Bij Stål – Metaalprojecten combineren we stijl en functionaliteit in uw buitenruimte. Van elegante poorten en robuuste hekwerken tot moderne orangerieën, wij bieden duurzame en op maat gemaakte oplossingen die uw exterieur verrijken. Met oog voor detail en toewijding aan kwaliteit leveren wij prachtige en duurzame buitenprojecten.</p>
+          <p><a class="btn btn--outline" href="/exterieur/">Exterieurprojecten</a></p>
+        </div>
+        <div class="uniform__foto">
+          <Foto name={ext.name} alt={ext.alt} widths={[400, 640, 840]} sizes="(max-width: 860px) 100vw, 45vw" />
+        </div>
+      </article>
+      <article class="uniform uniform--omgekeerd">
+        <div class="uniform__tekst stack" style="--stack-space: var(--space-s)">
+          <p class="eyebrow">Maatwerk binnen</p>
+          <h2>Interieur bij Stål Metaalprojecten</h2>
+          <p>Bij Stål – Metaalprojecten transformeren we uw interieur met op maat gemaakte metalen oplossingen. Van elegante stalen deuren over unieke trappen tot op maat gemaakte badkamermeubels, wij bieden vakkundig maatwerk dat perfect aansluit bij uw persoonlijke stijl. Onze passie voor detail en esthetiek garandeert een prachtig eindresultaat, snel en efficiënt gerealiseerd.</p>
+          <p><a class="btn btn--outline" href="/interieur/">Interieurprojecten</a></p>
+        </div>
+        <div class="uniform__foto">
+          <Foto name={int.name} alt={int.alt} widths={[400, 640, 840]} sizes="(max-width: 860px) 100vw, 45vw" />
+        </div>
+      </article>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero { position: relative; display: grid; align-items: center; min-height: min(85svh, 46rem); color: #fff; overflow: hidden; }
+  .hero :global(.hero__foto) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.1)); }
+  .hero__inhoud { position: relative; z-index: 1; padding-block: var(--space-xl); }
+  .hero h1 { --color-heading: #fff; font-size: clamp(1.85rem, 1rem + 4.4vw, 5rem); line-height: 1.1; max-width: 18ch; }
+  @media (max-width: 480px) { .hero h1 { letter-spacing: 0.02em; } }
+  .hero p { margin-block: var(--space-s) var(--space-m); }
+  .hero .btn { min-width: 9rem; }
+
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .intro h2 { font-size: var(--text-xxl); max-width: 14ch; }
+  .intro__lede { font-size: var(--text-l); line-height: 1.5; }
+  .intro__foto { padding: var(--space-xs); border: 1px solid var(--color-border); border-radius: var(--radius-s); box-shadow: var(--shadow-m); }
+  .intro__foto :global(img) { width: 100%; border-radius: var(--radius-s); }
+
+  .troeven { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-l); margin-top: var(--space-xl); padding: 0; list-style: none; }
+  .troeven li { padding-top: var(--space-m); border-top: 1px solid var(--color-border); }
+  .troeven h3 { font-size: var(--text-xl); margin-bottom: var(--space-xs); }
+  .troeven p { font-size: var(--text-s); max-width: 30ch; }
+
+  .uniform { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .uniform--omgekeerd .uniform__tekst { order: 2; }
+  .uniform h2 { font-size: var(--text-xxl); }
+  .uniform__tekst > p:not(.eyebrow) { font-size: var(--text-s); }
+  .uniform__foto { position: relative; }
+  .uniform__foto::before { content: ''; position: absolute; inset: calc(-1 * var(--space-s)) calc(-1 * var(--space-s)) var(--space-s) var(--space-s); background: var(--color-bg-alt); border-radius: var(--radius-s); }
+  .uniform--omgekeerd .uniform__foto::before { inset: var(--space-s) var(--space-s) calc(-1 * var(--space-s)) calc(-1 * var(--space-s)); }
+  .uniform__foto :global(img) { position: relative; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-s); }
+
+  @media (max-width: 860px) {
+    .intro, .uniform { grid-template-columns: 1fr; gap: var(--space-l); }
+    .uniform--omgekeerd .uniform__tekst { order: 0; }
+    .troeven { grid-template-columns: 1fr; gap: var(--space-m); }
+  }
+</style>

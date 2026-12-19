@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaginaHero from '../components/sections/PaginaHero.astro';
+import FotoSectie from '../components/sections/FotoSectie.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { f } from '../lib/alt';
+
+const hero = f('PHOTO-2024-08-02-11-42-00-1.jpg');
+const offerte = { label: 'Offerte aanvragen', href: '/contact/' };
+---
+
+<BaseLayout
+  title="Stål Metaalprojecten - Exterieur- en Interieurprojecten"
+  description="Bij Stål Metaalprojecten komt je interieurproject tot leven! Maak kennis met onze expertise in stalen deuren, trapleuningen en meer."
+>
+  <PaginaHero
+    titel="Exterieur- en interieurprojecten"
+    intro="Neem een kijkje tussen onze afgewerkte projecten en doe inspiratie op. U kan bij ons terecht voor poorten, stalen deuren en ramen, balustrades, noem maar op."
+    foto={hero.name}
+    alt={hero.alt}
+    knoppen={[
+      { label: 'Contacteer ons', href: '/contact/' },
+      { label: 'Exterieur', href: '/exterieur/' },
+    ]}
+  />
+
+  <FotoSectie
+    titel="Interieurproject: Stalen binnendeuren"
+    intro="De kers op de taart voor jouw interieur: een stalen binnendeur."
+    knop={offerte}
+    fotos={[
+      f('BoetikBloss-Sint-Job-Staal-Metaalprojecten-2.jpg'),
+      f('Stal-Metaalprojecten-Vinkenlaan-Schoten-4.jpg'),
+      f('Stal-Metaalprojecten-02-1.jpg'),
+    ]}
+  />
+
+  <FotoSectie
+    alt
+    titel="Exterieurproject: Poorten en hekken"
+    intro="De ideale combinatie van veiligheid en kwaliteit. Een mooie buitenpoort of hekwerk."
+    knop={{ label: 'Contact', href: '/contact/' }}
+    fotos={[
+      f('PHOTO-2024-08-02-11-41-59.jpg'),
+      f('IMG_5683.jpg'),
+      f('IMG_5685.jpg'),
+      f('Den-Dijk-Kalmthout-Stal-Metaalprojecten-1.jpg'),
+      f('IMG_5679.jpg'),
+      f('IMG_5671.jpg'),
+    ]}
+  />
+
+  <FotoSectie
+    titel="Interieurproject: Designtrap"
+    intro="Een mooie designtrap die perfect in uw interieur past."
+    knop={offerte}
+    fotos={[f('PHOTO-2024-08-02-11-42-00.jpg'), f('PHOTO-2024-08-02-11-41-59-2.jpg')]}
+  />
+
+  <FotoSectie
+    titel="Interieurproject Schoten"
+    intro="Dit interieur in Schoten hebben we mogen verfraaien met verschillende stalen binnendeuren."
+    knop={offerte}
+    fotos={[
+      f('Stal-Metaalprojecten-Vinkenlaan-Schoten-1.jpg'),
+      f('Stal-Metaalprojecten-Vinkenlaan-Schoten-4.jpg'),
+      f('Stal-Metaalprojecten-Vinkenlaan-Schoten-2.jpg'),
+    ]}
+  />
+
+  <Lightbox />
+</BaseLayout>

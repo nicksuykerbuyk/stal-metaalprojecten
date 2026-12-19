@@ -9,23 +9,28 @@
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  --color-primary: #14186d; /* marineblauw van het logo */
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
+  --color-accent: #14186d;
   --color-accent-contrast: #ffffff;
-  --color-text: #1b1b1b;
-  --color-text-muted: #5c5c5c;
+  --color-text: #111111;
+  --color-text-muted: #4a4a4a;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-bg-alt: #f1eee9; /* zandkleur */
+  --color-bg-soft: #f8f7f4; /* footer */
+  --color-dark: #000000;
+  --color-dark-contrast: #ffffff;
+  --color-primary-soft: #f1eee9;
+  --color-border: #d9d4cb;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 
   /* Lettertypes */
-  --font-body: var(--font-brand-body);
-  /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
-  --font-heading: var(--font-body);
-  --font-weight-heading: 700;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-heading: var(--font-brand-heading);
+  --font-weight-heading: 800;
+  --letter-spacing-heading: 0.06em;
+  --color-heading: var(--color-primary);
   --line-height-body: 1.6;
   --line-height-heading: 1.15;
 
@@ -49,13 +54,13 @@
   --radius-s: 4px;
   --radius-m: 8px;
   --radius-l: 16px;
-  --radius-button: var(--radius-m);
+  --radius-button: 6px;
   --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
 
   /* Layout */
-  --container-width: 1200px;
+  --container-width: 1360px;
   --container-narrow: 760px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --header-height: 72px;
 }
