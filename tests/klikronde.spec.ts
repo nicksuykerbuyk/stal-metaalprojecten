@@ -129,6 +129,7 @@ test('elke knop en ankerlink doet zichtbaar iets', async ({ page, request }) => 
           skip:
             !!n.closest('form, dialog, [data-gallery-item], [data-embed], .cookie-banner') ||
             (isButton && (n as HTMLButtonElement).type === 'submit') ||
+            (isButton && (n as HTMLButtonElement).disabled) ||
             (isButton && n.closest('header') !== null && n.hasAttribute('aria-controls') && n.getAttribute('aria-controls') === 'site-nav') ||
             n.classList.contains('skip-link') || /naar de inhoud/i.test(n.textContent ?? ''),
         };
@@ -163,6 +164,10 @@ test('elke knop en ankerlink doet zichtbaar iets', async ({ page, request }) => 
               url: location.href,
               expanded: Array.from(document.querySelectorAll('[aria-expanded="true"]')).length,
               dialogs: Array.from(document.querySelectorAll('dialog[open]')).length,
+              // Knoppen die een strook laten schuiven (aria-controls naar een scrollbaar element)
+              scroll: Array.from(document.querySelectorAll('[aria-controls]'))
+                .map((b) => document.getElementById(b.getAttribute('aria-controls') ?? ''))
+                .reduce((som, t) => som + (t ? t.scrollLeft + t.scrollTop : 0), 0),
             }));
           if (info.controls && (await el.getAttribute('aria-expanded')) === 'false') {
             // Een uitklapknop: wat hij openklapt, moet eerst dicht zijn

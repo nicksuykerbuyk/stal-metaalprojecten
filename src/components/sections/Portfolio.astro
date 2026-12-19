@@ -20,14 +20,14 @@ const { knop, fotos } = Astro.props;
   </div>
 
   <div class="portfolio__strook-wrap">
-    <ul class="portfolio__strook" tabindex="0" aria-label="Foto's uit ons portfolio">
+    <ul class="portfolio__strook" id="portfolio-strook" tabindex="0" aria-label="Foto's uit ons portfolio">
       {fotos.map((f) => (
         <li><Foto name={f.name} alt={f.alt} lightbox widths={[320, 480, 640]} sizes="(max-width: 600px) 75vw, 340px" /></li>
       ))}
     </ul>
     <div class="container portfolio__pijlen">
-      <button type="button" class="portfolio__pijl" data-richting="-1" aria-label="Vorige foto's">‹</button>
-      <button type="button" class="portfolio__pijl" data-richting="1" aria-label="Volgende foto's">›</button>
+      <button type="button" class="portfolio__pijl" data-richting="-1" aria-controls="portfolio-strook" aria-label="Vorige foto's" disabled>‹</button>
+      <button type="button" class="portfolio__pijl" data-richting="1" aria-controls="portfolio-strook" aria-label="Volgende foto's">›</button>
     </div>
   </div>
 </section>
@@ -35,6 +35,18 @@ const { knop, fotos } = Astro.props;
 <script>
   document.querySelectorAll<HTMLElement>('.portfolio').forEach((sectie) => {
     const strook = sectie.querySelector<HTMLElement>('.portfolio__strook');
+    const [vorige, volgende] = Array.from(sectie.querySelectorAll<HTMLButtonElement>('.portfolio__pijl'));
+    // Pijl uitschakelen aan het begin of einde van de strook
+    const bijwerken = () => {
+      if (!strook) return;
+      const max = strook.scrollWidth - strook.clientWidth - 2;
+      vorige.disabled = strook.scrollLeft <= 2;
+      volgende.disabled = strook.scrollLeft >= max;
+      sectie.querySelector<HTMLElement>('.portfolio__pijlen')!.hidden = max <= 0;
+    };
+    strook?.addEventListener('scroll', bijwerken, { passive: true });
+    addEventListener('resize', bijwerken);
+    bijwerken();
     sectie.querySelectorAll<HTMLButtonElement>('.portfolio__pijl').forEach((knop) =>
       knop.addEventListener('click', () => {
         if (!strook) return;
@@ -51,9 +63,9 @@ const { knop, fotos } = Astro.props;
   .portfolio__titel h2 { --color-heading: var(--color-text); font-size: var(--text-xxl); }
   .portfolio__strook {
     display: grid; grid-auto-flow: column; grid-auto-columns: clamp(14rem, 24vw, 21rem); gap: var(--space-s);
-    margin-top: var(--space-l); padding: 0 var(--gutter) var(--space-xs);
-    padding-inline-start: max(var(--gutter), (100vw - var(--container-width)) / 2);
-    list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    --start: max(var(--gutter), (100% - var(--container-width)) / 2);
+    margin-top: var(--space-l); padding: 0 var(--gutter) var(--space-xs) var(--start);
+    list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--start) var(--gutter);
     scrollbar-width: thin;
   }
   .portfolio__strook li { scroll-snap-align: start; aspect-ratio: 3 / 4; }
@@ -65,7 +77,9 @@ const { knop, fotos } = Astro.props;
     border: 1px solid var(--color-primary); border-radius: 50%; background: var(--color-bg);
     color: var(--color-primary); font-size: 1.6rem; line-height: 1; cursor: pointer;
   }
-  .portfolio__pijl:hover { background: var(--color-primary); color: var(--color-primary-contrast); }
+  .portfolio__pijl:hover:not(:disabled) { background: var(--color-primary); color: var(--color-primary-contrast); }
+  .portfolio__pijl:disabled { opacity: 0.35; cursor: default; }
+  .portfolio__pijlen[hidden] { display: none; }
   @media (max-width: 860px) {
     .portfolio__kop { grid-template-columns: 1fr; gap: var(--space-m); }
   }
