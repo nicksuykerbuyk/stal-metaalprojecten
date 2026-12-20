@@ -20,7 +20,7 @@ const { label, titel, fotos } = Astro.props;
     </div>
     <div class="foto-groep__fotos">
       {fotos.map((f, i) => (
-        <Foto name={f.name} alt={f.alt} class={`foto-groep__f${i + 1}`} widths={[320, 480, 640, 800]} sizes="(max-width: 860px) 50vw, 25vw" />
+        <Foto name={f.name} alt={f.alt} class={`foto-groep__f${i + 1}`} kader={i === 0 ? 0.5 : 1} widths={[320, 480, 640, 800]} sizes="(max-width: 860px) 50vw, 25vw" />
       ))}
     </div>
   </div>

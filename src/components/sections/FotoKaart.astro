@@ -15,7 +15,7 @@ const { label, titel, foto, alt, knop } = Astro.props;
 
 <section class="foto-kaart">
   <div class="foto-kaart__foto">
-    <Foto name={foto} alt={alt} widths={[480, 720, 960, 1280]} sizes="(max-width: 860px) 100vw, 58vw" />
+    <Foto name={foto} alt={alt} kader={4 / 3} widths={[480, 720, 960, 1280]} sizes="(max-width: 860px) 100vw, 58vw" />
   </div>
   <div class="foto-kaart__inhoud stack" style="--stack-space: var(--space-s)">
     <p class="eyebrow eyebrow--plain">{label}</p>

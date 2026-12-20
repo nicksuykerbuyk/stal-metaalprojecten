@@ -22,7 +22,7 @@ const { knop, fotos } = Astro.props;
   <div class="portfolio__strook-wrap">
     <ul class="portfolio__strook" id="portfolio-strook" tabindex="0" aria-label="Foto's uit ons portfolio">
       {fotos.map((f) => (
-        <li><Foto name={f.name} alt={f.alt} lightbox widths={[320, 480, 640]} sizes="(max-width: 600px) 75vw, 340px" /></li>
+        <li><Foto name={f.name} alt={f.alt} lightbox kader={3 / 4} widths={[320, 480, 640]} sizes="(max-width: 600px) 75vw, 340px" /></li>
       ))}
     </ul>
     <div class="container portfolio__pijlen">

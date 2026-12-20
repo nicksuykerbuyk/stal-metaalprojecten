@@ -2,6 +2,12 @@
 /**
  * Foto uit src/assets/foto/ (zie src/lib/fotos.ts), als AVIF/WebP in de juiste maten.
  * Met `lightbox` wordt de foto aanklikbaar en opent hij groot (vereist <Lightbox /> op de pagina).
+ *
+ * Scherpte:
+ * - De grootste versie is altijd de originele breedte (een foto van 600 px krijgt dus ook een versie van 600 px).
+ * - `kader`: verhouding (breedte/hoogte) van het vak waarin de foto bijgesneden wordt (object-fit: cover).
+ *   Is de foto breder dan het vak, dan wordt `sizes` vergroot zodat de browser een versie kiest die het vak echt vult.
+ * - `sizes` mag ook een functie zijn die de verhouding van de foto krijgt (voor heroes die op gsm staand bijsnijden).
  */
 import { Picture, getImage } from 'astro:assets';
 import { foto } from '../lib/fotos';
@@ -10,25 +16,40 @@ interface Props {
   name: string;
   alt: string;
   widths?: number[];
-  sizes?: string;
+  sizes?: string | ((verhouding: number) => string);
+  kader?: number;
   loading?: 'lazy' | 'eager';
   class?: string;
   lightbox?: boolean;
 }
 
-const { name, alt, widths = [400, 640, 960, 1280], sizes = '(max-width: 767px) 100vw, 560px', loading = 'lazy', class: className, lightbox = false } = Astro.props;
+const { name, alt, widths = [400, 640, 960, 1280], sizes: sizesProp = '(max-width: 767px) 100vw, 560px', loading = 'lazy', class: className, lightbox = false, kader } = Astro.props;
 const src = foto(name);
-const w = src ? (widths.filter((x) => x <= src.width).length ? widths.filter((x) => x <= src.width) : [src.width]) : [];
+// Alle gevraagde breedtes tot aan het origineel, plus het origineel zelf als grootste versie.
+const w = src ? [...new Set([...widths.filter((x) => x < src.width), src.width])] : [];
+const verhouding = src ? src.width / src.height : 1;
+let sizes = typeof sizesProp === 'function' ? sizesProp(verhouding) : sizesProp;
+// Foto breder dan het vak: de browser moet een versie nemen die zoveel keer breder is dan het vak.
+const factor = kader ? Math.max(1, verhouding / kader) : 1;
+if (factor > 1.02) {
+  sizes = sizes
+    .split(',')
+    .map((deel) => {
+      const m = deel.trim().match(/^(\(.*\)\s+)?(.+)$/)!;
+      return `${m[1] ?? ''}calc(${m[2]} * ${factor.toFixed(2)})`;
+    })
+    .join(', ');
+}
 const large = src && lightbox ? await getImage({ src, width: Math.min(1600, src.width), format: 'webp' }) : undefined;
 ---
 
 {src ? (
   large ? (
     <a href={large.src} data-gallery-item data-alt={alt} class:list={['foto-link', className]}>
-      <Picture src={src} alt={alt} widths={w} sizes={sizes} formats={['avif', 'webp']} loading={loading} />
+      <Picture src={src} alt={alt} widths={w} sizes={sizes} formats={['avif', 'webp']} quality={80} loading={loading} />
     </a>
   ) : (
-    <Picture src={src} alt={alt} widths={w} sizes={sizes} formats={['avif', 'webp']} loading={loading} class={className} />
+    <Picture src={src} alt={alt} widths={w} sizes={sizes} formats={['avif', 'webp']} quality={80} loading={loading} class={className} />
   )
 ) : (
   <div class:list={['foto-plaatshouder', className]} role="img" aria-label={alt}></div>

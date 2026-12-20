@@ -24,7 +24,7 @@ const { label, titel, intro, knop, kaarten } = Astro.props;
     <ul class="producten__kaarten">
       {kaarten.map((k) => (
         <li class="producten__kaart" tabindex="0">
-          <Foto name={k.foto} alt={k.alt} widths={[320, 480, 640]} sizes="(max-width: 860px) 100vw, 30vw" />
+          <Foto name={k.foto} alt={k.alt} kader={0.65} widths={[320, 480, 640]} sizes="(max-width: 860px) 100vw, 30vw" />
           <span class="producten__verticaal" aria-hidden="true">{k.verticaal ?? k.titel}</span>
           <div class="producten__tekst">
             <h3>{k.titel}</h3>

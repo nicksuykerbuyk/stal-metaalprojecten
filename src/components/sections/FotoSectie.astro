@@ -24,7 +24,7 @@ const { titel, intro, knop, fotos, alt = false } = Astro.props;
     </div>
     <ul class="foto-sectie__raster">
       {fotos.map((f) => (
-        <li><Foto name={f.name} alt={f.alt} lightbox widths={[400, 640, 800]} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" /></li>
+        <li><Foto name={f.name} alt={f.alt} lightbox kader={4 / 5} widths={[400, 640, 800]} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" /></li>
       ))}
     </ul>
   </div>

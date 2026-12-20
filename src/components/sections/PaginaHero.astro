@@ -14,7 +14,7 @@ const { titel, intro, foto, alt, knoppen = [] } = Astro.props;
 ---
 
 <section class="pagina-hero">
-  <Foto name={foto} alt={alt} class="pagina-hero__foto" loading="eager" widths={[640, 960, 1440, 1920]} sizes="100vw" />
+  <Foto name={foto} alt={alt} class="pagina-hero__foto" loading="eager" widths={[640, 960, 1440, 1920]} sizes={(v) => `(max-width: 767px) calc(32rem * ${v.toFixed(2)}), 100vw`} />
   <div class="container pagina-hero__inhoud">
     <h1>{titel}</h1>
     <p>{intro}</p>

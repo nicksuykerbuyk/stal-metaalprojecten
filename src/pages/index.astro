@@ -31,7 +31,7 @@ const schema = {
 
 <BaseLayout title="Stål Metaalprojecten - Stalen deuren en trapleuningen" schema={schema} noindex>
   <section class="hero">
-    <Foto name={hero.name} alt={hero.alt} class="hero__foto" loading="eager" widths={[640, 960, 1280, 1600]} sizes="100vw" />
+    <Foto name={hero.name} alt={hero.alt} class="hero__foto" loading="eager" widths={[640, 960, 1280, 1600]} sizes={(v) => `(orientation: portrait) calc(85vh * ${v.toFixed(2)}), 100vw`} />
     <div class="container hero__inhoud">
       <h1>Stål Metaalprojecten.<br /> Elegantie in een uniek, tijdloos jasje.</h1>
       <p>Stijlvolle metaalprojecten voor binnen en buiten, helemaal op jouw maat.</p>
@@ -86,7 +86,7 @@ const schema = {
           <p><a class="btn btn--outline" href="/exterieur/">Exterieurprojecten</a></p>
         </div>
         <div class="uniform__foto">
-          <Foto name={ext.name} alt={ext.alt} widths={[400, 640, 840]} sizes="(max-width: 860px) 100vw, 45vw" />
+          <Foto name={ext.name} alt={ext.alt} kader={4 / 3} widths={[400, 640, 840]} sizes="(max-width: 860px) 100vw, 45vw" />
         </div>
       </article>
       <article class="uniform uniform--omgekeerd">
@@ -97,7 +97,7 @@ const schema = {
           <p><a class="btn btn--outline" href="/interieur/">Interieurprojecten</a></p>
         </div>
         <div class="uniform__foto">
-          <Foto name={int.name} alt={int.alt} widths={[400, 640, 840]} sizes="(max-width: 860px) 100vw, 45vw" />
+          <Foto name={int.name} alt={int.alt} kader={4 / 3} widths={[400, 640, 840]} sizes="(max-width: 860px) 100vw, 45vw" />
         </div>
       </article>
     </div>
