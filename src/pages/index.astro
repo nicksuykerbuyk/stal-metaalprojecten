@@ -5,7 +5,6 @@ import FotoKaart from '../components/sections/FotoKaart.astro';
 import { site } from '../site.config';
 import { f } from '../lib/alt';
 
-// noindex op deze pagina blijft staan tot de site live gaat.
 const hero = f('IMG_5671.jpg');
 const intro = f('PHOTO-2024-08-02-11-41-59.jpg');
 const over = f('e31ba512-76ff-47d3-b56c-3393bd85c53d.jpg');
@@ -29,7 +28,7 @@ const schema = {
 };
 ---
 
-<BaseLayout title="Stål Metaalprojecten - Stalen deuren en trapleuningen" schema={schema} noindex>
+<BaseLayout title="Stål Metaalprojecten - Stalen deuren en trapleuningen" schema={schema}>
   <section class="hero">
     <Foto name={hero.name} alt={hero.alt} class="hero__foto" loading="eager" widths={[640, 960, 1280, 1600]} sizes={(v) => `(orientation: portrait) calc(85vh * ${v.toFixed(2)}), 100vw`} />
     <div class="container hero__inhoud">
